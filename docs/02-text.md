@@ -55,8 +55,11 @@ xml = pak.get("properties\\default.xml").decode("utf-8")
 pak.set("properties\\default.xml", RE_STRING.sub(repl, xml).encode("utf-8"))
 ```
 
-实测带 BOM 和不带 BOM 都能正常加载，但如果目标是「重建结果与原来逐字节
-一致」，这个细节必须处理。
+`default.xml` 带不带 BOM 都能加载（它的编码由 XML 声明决定），但如果目标是
+「重建结果与原来逐字节一致」，这个细节必须处理。
+
+而 `quest.cfg` / `secret.cfg` / `tips.txt` / `ranks.txt` 这类**纯文本**配置
+**必须带 BOM**，否则中文全部显示为空白——详见下一节的实测记录。
 
 ### 导出翻译表
 
@@ -94,6 +97,46 @@ python tools/strings.py apply 英文原版.pak zh.json 输出.pak
 
 这些是**整文件替换**——它们不做编译校验，结构一致就能直接换。
 文件放在 `patches/properties/` 下，目录结构对应 pak 内路径。
+
+### BOM：cfg / txt 不带 BOM，中文全是空白
+
+这是本项目耗费最久的一个坑，症状极具迷惑性：
+
+- 任务弹窗的标题、描述**只剩数字**，中文一个字都不显示（英文原版正常）
+- 同一个弹窗里的按钮「确认」却是中文，一切正常
+- 菜单、设置、成就等界面文字全部正常
+
+原因不在字体：把字体图集里的字形裁出来看，`humanst19`、`flaregothicbold42`
+里「冰风暴」三个字都在，`.cfw2` 缓存也是中文版（182 KB vs 英文版 18 KB）。
+
+真正的原因在**文件开头 3 个字节**。官方中文版的 `quest.cfg` 以
+`EF BB BF`（UTF-8 BOM）开头，而脚本生成的补丁文件没有 BOM：
+
+```
+官方中文 quest.cfg : ef bb bf ...   CRLF
+自己生成的 quest.cfg: 0a 23 20 ...   LF      ← 中文全空白
+```
+
+引擎对 `.xml` 靠 XML 声明判断编码，对 `.cfg` / `.txt` 只能靠 BOM 判断。
+没有 BOM 就按系统代码页（GBK）解码，UTF-8 的中文字节被解成
+`鍐版毊` 这类生僻字——它们不在字体子集（1092 字）里，于是逐字画不出来，
+整段变成空白。数字和空格是 ASCII，两种解码结果一致，所以永远正常显示。
+
+这解释了为什么「按钮正常、正文空白」：按钮文案来自 `default.xml`（带 BOM），
+正文来自 `quest.cfg`（没 BOM）。
+
+修法只有一条：**所有中文纯文本配置写作 UTF-8 with BOM，行尾 CRLF**。
+
+```python
+b = open(path, 'rb').read()
+if b.startswith(b'\xef\xbb\xbf'):
+    b = b[3:]
+b = b.replace(b'\r\n', b'\n').replace(b'\n', b'\r\n')
+open(path, 'wb').write(b'\xef\xbb\xbf' + b)
+```
+
+写入 pak 时用原始字节 `pak.set(path, data)`，不要经过任何 decode/encode，
+否则 BOM 会被悄悄吃掉。
 
 ### quest.cfg 的坑
 

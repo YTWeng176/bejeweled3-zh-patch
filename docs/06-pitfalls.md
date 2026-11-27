@@ -47,6 +47,7 @@ md5sum main.pak rebuild.pak    # 必须一致
 |---|---|---|
 | 换 `default.xml` 后启动崩溃 | 整文件替换破坏了引擎依赖的结构 | 按 `<String id>` 逐条替换文本，注释/顺序/BOM 全部保留 |
 | **任务标题全是英文（Ice Storm / Poker / Butterflies）** | 缺 `TitleText` 字段，引擎回退显示 `Quest` 内部名 | 每个 `Quest` 块补 `TitleText = "中文标题"`，官方中文版 40 个块全都有 |
+| **补上 `TitleText` 后标题变空白，正文只剩数字** | `.cfg` / `.txt` 缺 UTF-8 BOM，引擎按 GBK 解码，中文变生僻字、字体里没有就画不出来 | 所有中文纯文本配置写成 **UTF-8 with BOM + CRLF**，写入 pak 时用原始字节 |
 | 换 `quest.cfg` 后任务模式异常 | 新版拆分了配置文件（`defaultquest.cfg`），结构不同 | 按 `Quest` 块对齐、逐字段替换，不整换 |
 | 某段界面文本错乱/截断 | 丢了 `%s` `%i` 占位符 | 占位符的数量和顺序必须原样保留 |
 | 后半句颜色变了 | `^RRGGBB^` 标记没配对 | 每个颜色标记后面要有复位标记 |
