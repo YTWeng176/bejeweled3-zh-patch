@@ -5,5 +5,8 @@
 *.cmd text eol=crlf
 *.ps1 text eol=crlf
 
+# 补丁里的文本配置必须逐字节保留：UTF-8 BOM + CRLF，缺 BOM 中文会全白
+patches/properties/* -text
+
 *.png binary
 *.pak binary
