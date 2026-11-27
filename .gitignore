@@ -1,0 +1,17 @@
+# 游戏资源，不入库
+*.pak
+*.pak.bak
+*.bak
+
+# 构建中间产物
+img_src/
+img_out/
+fonts_dump/
+*.tmp.jp2
+out/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
