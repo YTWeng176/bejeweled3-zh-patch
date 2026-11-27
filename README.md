@@ -6,7 +6,7 @@ Steam 版《宝石迷阵3》的汉化补丁、工具链与完整逆向笔记。
 
 **不需要 Python，不需要编译，不需要下载游戏资源。**
 
-1. 到 [Releases](../../releases) 下载 `Bejeweled3-汉化补丁.zip`（约 35 MB）
+1. 到 [Releases](../../releases) 下载 `Bejeweled3-zh-patch-v1.0.zip`（约 35 MB）
 2. 解压到任意位置（整个文件夹一起解压）
 3. 完全退出游戏，双击 `bj3tool.exe`
 4. 看到「完成」按回车，从 Steam 启动
