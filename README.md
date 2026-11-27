@@ -129,6 +129,8 @@ bejeweled3-zh-patch/
 
 - 界面文案 531 条（菜单、设置、成就、统计、提示、宝石说明）
 - 任务模式 92 个字段（标题、描述、帮助、教程）
+- 任务标题 40 个 + 隐藏模式标题 4 个（`TitleText` 字段，见
+  [docs/02-text.md](docs/02-text.md#titletext任务标题的真正来源)）
 - 隐藏模式描述与收藏品名（约 55 条）
 - 段位名 131 个
 - 加载提示 12 条
@@ -137,8 +139,6 @@ bejeweled3-zh-patch/
 
 有意保留英文：
 
-- **Poker 模式的标题「Poker」** —— 这是 `secret.cfg` 里的内部标识字段，
-  官方中文版同样保持英文（Butterflies / Gold Rush / Alchemy 全都一样）
 - **INSTANT REPLAY 按钮** —— 文字几乎撑满整个扁椭圆按钮，任何矩形擦除都会
   破坏按钮形状，宁可留一处英文
 
