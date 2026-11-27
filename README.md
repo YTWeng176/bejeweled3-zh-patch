@@ -2,6 +2,8 @@
 
 Steam 版《宝石迷阵3》的汉化补丁、工具链与逆向笔记。
 
+Steam 指南：[《宝石迷阵3》简体中文汉化补丁](https://steamcommunity.com/sharedfiles/filedetails/?id=3846856359)
+
 <p align="center">
   <img src="assets/screenshot-poker.png" width="280" alt="Poker 模式计分板已汉化">
 </p>
